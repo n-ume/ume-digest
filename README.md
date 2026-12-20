@@ -9,27 +9,25 @@ UME（Naoki Umegatani、AI Urbex Artist）のポートフォリオページ「TH
 
 ## 1. 本番の場所
 
-- **公開URL（本番）**: https://claude.ai/artifact/JmQGexMSdtqhyryQRSn2NH
-- 編集は毎回 Claude Code（Artifactツール）経由で上記URLへ直接publishして行う。このフォルダの`index.html`は**publish後に手動でバックアップコピーしたもの**であり、このフォルダを編集してもライブページには反映されない。
-- 比較・検証用のサンプルページ（別Artifact）: https://claude.ai/artifact/Qez16bUGWt91CEBxERhdYY （デザイン案の比較検討用、本番ではない）
+- **公開URL（本番）**: https://n-ume.github.io/ume-digest/ （GitHub Pages、このリポジトリの main を公開）
+- 旧Artifact版（https://claude.ai/artifact/JmQGexMSdtqhyryQRSn2NH）は本番ではない。
 
-## 2. 見落とし注意：画像は単体では表示されない
+## 2. 画像
 
-`index.html`内の画像は全て `/_blob/<id>` 形式のパスで、Claude Artifactのアセットストレージを指す内部URL。
-**このフォルダの`index.html`をブラウザで直接開いても画像は表示されない**（Artifact環境外では解決しないパスのため）。
-あくまでHTML/CSS/JS側のソースコードを保全するためのバックアップであり、単体で動くスタンドアロン版ではない。
+- 画像は `images/` 配下のwebp。軌跡カードの元写真は `H:\マイドライブ\01_Exhibition   展示\` 配下。
+- 変換例: `ffmpeg -i 元.jpg -vf "scale=-2:1200" -c:v libwebp -quality 80 images/xxx.webp`
 
 ## 3. 更新フロー
 
-1. Claude Artifact（本番URL）側でEdit→publishして実際のページを更新
-2. publish後、最新のソースをこのフォルダの`index.html`に上書きコピー（バックアップ目的）
-3. 変更内容が大きい場合はgitコミット
+1. `index.html` を編集（軌跡は `SHOWS` 配列の先頭に新しい順で追加）
+2. commit → push で GitHub Pages に反映
 
 ## 4. 構成
 
 ```
 035_P_ume-digest/
-└── index.html   # THE UME DIGEST 本番Artifactのソースバックアップ（画像は/_blob/参照のため単体表示不可）
+├── index.html   # 本体
+└── images/      # 画像（webp）
 ```
 
 ## 5. 関連
