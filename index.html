@@ -144,6 +144,8 @@ a{color:inherit;}
 .card .no .ghost{font-family:"Zen Old Mincho",serif; font-weight:900; font-size:3rem; color:color-mix(in srgb, var(--accent) 15%, transparent); position:absolute; left:-4px; top:-14px; line-height:1; z-index:0;}
 .card .no .lb{position:relative; z-index:1; font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.12em; color:var(--fg-muted); text-transform:uppercase; margin-left:42px;}
 .card h3{font-family:"Shippori Mincho",serif; font-weight:700; font-size:1.5rem; margin-top:8px; line-height:1.3;}
+.card h3 .card-anchor{color:inherit; text-decoration:none;}
+.card h3 .card-anchor:hover{text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px;}
 .card .en{margin-top:4px; font-family:"PT Serif",serif; font-style:italic; font-size:.92rem; font-weight:400; color:var(--fg-muted);}
 .card .meta{margin-top:16px; display:flex; flex-direction:column; gap:7px; font-family:"Shippori Mincho",serif; font-size:.84rem; color:var(--fg-muted);}
 .card .meta .row{display:flex; align-items:center; gap:7px;}
@@ -481,7 +483,7 @@ SHOWS.forEach(function(s){
   el.innerHTML =
     '<figure><img class="' + (s.fit === "contain" ? "contain" : "") + '" src="' + s.img + '" alt="' + s.jp + '" loading="lazy"></figure>' +
     '<div class="no"><span class="ghost">' + s.no + '</span><span class="lb">Exhibition</span></div>' +
-    '<h3>' + s.jp + '</h3>' +
+    '<h3><a class="card-anchor" href="#show-' + s.no + '">' + s.jp + '</a></h3>' +
     (s.en ? '<div class="en">' + s.en + '</div>' : '') +
     '<div class="meta">' +
       (s.place ? '<div class="row">' + PIN + '<span>' + s.place + '</span></div>' : '') +
@@ -495,6 +497,13 @@ SHOWS.forEach(function(s){
         + '</div>'
       : '');
   main.appendChild(el);
+});
+// 作品名クリックで URL を #show-XX に書き換える（スクロールはさせない）
+main.addEventListener("click", function(e){
+  var a = e.target.closest(".card-anchor");
+  if (!a) return;
+  e.preventDefault();
+  history.replaceState(null, "", a.getAttribute("href"));
 });
 // カードはJSで描画するため、#show-XX 付きで開かれた場合は描画後に位置を合わせる
 if (/^#show-\d+$/.test(location.hash)) {
