@@ -223,6 +223,7 @@ footer .links a.icon-link svg{width:19px; height:19px; fill:currentColor;}
       <a href="#shows">軌跡</a>
       <a href="#press">メディア</a>
       <a href="#shop">購入</a>
+      <a href="#realurbex">実踏</a>
     </nav>
   </div>
 
@@ -296,12 +297,12 @@ footer .links a.icon-link svg{width:19px; height:19px; fill:currentColor;}
     </button>
   </div>
 
-  <section class="section-label">
+  <section class="section-label" id="shows">
     <div class="eyebrow">Archive</div>
     <h2>軌跡</h2>
   </section>
 
-  <main class="grid" id="shows"></main>
+  <main class="grid" id="shows-grid"></main>
 
   <section class="section-label" id="press">
     <div class="eyebrow">Press</div>
@@ -472,10 +473,11 @@ window.addEventListener("scroll", toggleToTop, { passive: true });
 toggleToTop();
 toTop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
 
-var main = document.getElementById("shows");
+var main = document.getElementById("shows-grid");
 SHOWS.forEach(function(s){
   var el = document.createElement("div");
   el.className = "card";
+  el.id = "show-" + s.no; // 作品ごとのアンカー（例: #show-08）。no から自動生成
   el.innerHTML =
     '<figure><img class="' + (s.fit === "contain" ? "contain" : "") + '" src="' + s.img + '" alt="' + s.jp + '" loading="lazy"></figure>' +
     '<div class="no"><span class="ghost">' + s.no + '</span><span class="lb">Exhibition</span></div>' +
@@ -494,6 +496,11 @@ SHOWS.forEach(function(s){
       : '');
   main.appendChild(el);
 });
+// カードはJSで描画するため、#show-XX 付きで開かれた場合は描画後に位置を合わせる
+if (/^#show-\d+$/.test(location.hash)) {
+  var target = document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView();
+}
 </script>
 
 <script data-goatcounter="https://ume.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

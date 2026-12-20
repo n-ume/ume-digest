@@ -20,9 +20,14 @@ UME（Naoki Umegatani、AI Urbex Artist）のポートフォリオページ「TH
 ## 3. 更新フロー
 
 1. `index.html` を編集（軌跡は `SHOWS` 配列の先頭に新しい順で追加）
+   - 作品ごとのアンカー `#show-<no>`（例: `#show-08`）は `no` から自動生成されるので、追加作業は不要
 2. commit → push で GitHub Pages に反映
 
-## 4. 構成
+## 4. ページ内アンカー
+
+`#origin` 契機 / `#thoughts` 理念 / `#shows` 軌跡 / `#show-01`〜 各展示 / `#press` メディア / `#shop` 購入 / `#realurbex` 実踏
+
+## 5. 構成
 
 ```
 035_P_ume-digest/
@@ -30,7 +35,7 @@ UME（Naoki Umegatani、AI Urbex Artist）のポートフォリオページ「TH
 └── images/      # 画像（webp）
 ```
 
-## 5. 関連
+## 6. 関連
 
 - サンプル/比較用Artifact: https://claude.ai/artifact/Qez16bUGWt91CEBxERhdYY
 - 展示実績の出典: `021_beyond-decay-exhibition`、`027_pop-alive-exhibition`、`project_beyond_decay.md`
