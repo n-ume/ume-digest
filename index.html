@@ -408,13 +408,15 @@ var SHOWS = [
     date: "2026.12", place: "東京都渋谷区 CLUB VIZEL",
     desc: "テーマ「ネオジャポニズム」に、生成AIで現代日本の姿を再構築したミクストメディア作品『DPMN JPN / 欲望の祭壇』を出展。古来の美意識と、無限に供給・消費されるデジタルを、アルミ複合板・スマートフォンモック・LEDで立体的に表現しました。",
     img: "images/aff2-dpmn-jpn.webp", fit: "contain",
-    link: "https://tosu-designer.com/ai-fusion-2/", linkLabel: "公式ページ"
+    link: "https://tosu-designer.com/ai-fusion-2/", linkLabel: "公式ページ",
+    page: "shows/08/"
   },
   {
     no: "07", jp: "POPALIVE!!", en: "",
     date: "2026.10", place: "東京都渋谷区 SANBUNnoICHI GALLERY（原宿）",
     desc: "人も、獣も、空想も———。現代のポップアートとして、人の『感情』をテーマに出展しました。",
-    img: "images/popalive-flyer.webp", fit: "contain"
+    img: "images/popalive-flyer.webp", fit: "contain",
+    page: "shows/07/"
   },
   {
     no: "06", jp: "滅びの美 伍ノ廃", en: "",
@@ -490,11 +492,15 @@ SHOWS.forEach(function(s){
       '<div class="row">' + CAL + '<span>' + s.date + '</span></div>' +
     '</div>' +
     '<p class="desc">' + s.desc + '</p>' +
-    (s.link
-      ? '<div class="foot">' + (s.linkLabel
-          ? '<a class="text-link" href="' + s.link + '" target="_blank" rel="noopener">' + s.linkLabel + ' →</a>'
-          : '<a class="more-btn active" href="' + s.link + '" target="_blank" rel="noopener" aria-label="特設ページを見る">' + ARROW + '</a>')
-        + '</div>'
+    // page: このサイト内の詳細ページ（shows/XX/）。→ボタンで同じタブに開く
+    // link + linkLabel: 外部の公式ページ（テキストリンク）／ link のみ: 外部の特設ページ（→ボタン、新しいタブ）
+    ((s.link || s.page)
+      ? '<div class="foot">' +
+          (s.link && s.linkLabel ? '<a class="text-link" href="' + s.link + '" target="_blank" rel="noopener">' + s.linkLabel + ' →</a>' : '<span></span>') +
+          (s.page
+            ? '<a class="more-btn active" href="' + s.page + '" aria-label="詳しく見る">' + ARROW + '</a>'
+            : (s.link && !s.linkLabel ? '<a class="more-btn active" href="' + s.link + '" target="_blank" rel="noopener" aria-label="特設ページを見る">' + ARROW + '</a>' : '')) +
+        '</div>'
       : '');
   main.appendChild(el);
 });
